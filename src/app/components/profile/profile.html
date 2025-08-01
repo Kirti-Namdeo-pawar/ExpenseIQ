@@ -1,0 +1,51 @@
+<!-- Sidebar -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="profileSidebar">
+  <div class="offcanvas-header bg-success text-white">
+    <h5 class="offcanvas-title">Your Profile</h5>
+    <button type="button" class="btn-close text-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+
+  <div class="offcanvas-body">
+
+    <!-- ✅ View Mode -->
+    <div *ngIf="!isEditing">
+      <p><strong>Email:</strong> {{ userData.email }}</p>
+      <p><strong>Phone:</strong> {{ userData.phone }}</p>
+      <p><strong>Name:</strong> {{ userData.name || '-' }}</p>
+      <p><strong>Age:</strong> {{ userData.age || '-' }}</p>
+      <p><strong>Gender:</strong> {{ userData.gender || '-' }}</p>
+
+      <button class="btn btn-sm btn-outline-primary my-3" (click)="toggleEdit()">Edit Profile</button>
+    </div>
+
+    <!-- ✅ Edit Mode -->
+    <form *ngIf="isEditing" (ngSubmit)="saveProfile()" #profileForm="ngForm">
+      <div class="mb-3">
+        <label>Name</label>
+        <input [(ngModel)]="userData.name" name="name" class="form-control" />
+      </div>
+      <div class="mb-3">
+        <label>Age</label>
+        <input type="number" [(ngModel)]="userData.age" name="age" class="form-control" />
+      </div>
+      <div class="mb-3">
+        <label>Gender</label>
+        <select [(ngModel)]="userData.gender" name="gender" class="form-select">
+          <option value="" disabled selected>Select</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-success w-100 mb-2">Save</button>
+      <button type="button" class="btn btn-outline-secondary w-100" (click)="toggleEdit()">Cancel</button>
+    </form>
+
+    <hr />
+
+    <button class="btn btn-outline-primary w-100 my-2" (click)="navigateToAddExpense()">Add Expense</button>
+    <button class="btn btn-outline-secondary w-100 my-2" (click)="navigateHome()">Home</button>
+    <button class="btn btn-danger w-100 mt-3" (click)="logout()">Logout</button>
+  </div>
+</div>

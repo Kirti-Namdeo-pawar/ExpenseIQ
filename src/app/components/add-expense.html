@@ -1,0 +1,71 @@
+<!-- Add Expense Modal -->
+<!-- Add Expense Modal -->
+<div class="modal fade" id="addExpenseModal" tabindex="-1" aria-labelledby="addExpenseModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title" id="addExpenseModalLabel">Add New Expense</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+
+<form [formGroup]="expenseForm" (ngSubmit)="onSubmit()" class="p-4 border rounded shadow-sm bg-light">
+  <div class="mb-3">
+    <label>Amount *</label>
+    <input type="number" formControlName="amount" class="form-control" />
+  </div>
+
+  <div class="mb-3">
+  <label>Category *</label>
+  <select formControlName="category" class="form-select">
+    <option disabled selected>Select</option>
+    @for (c of categories; track c) {
+      <option [value]="c">{{ c }}</option>
+    }
+  </select>
+</div>
+
+  <div class="mb-3">
+    <label>Payment Method *</label>
+    <select formControlName="paymentMethod" class="form-select">
+      <option value="Cash">Cash</option>
+      <option value="Online">Online Payment</option>
+      <option value="Card">Card</option>
+      <option value="Savings">Savings</option>
+      <option value="checks">Bank Check</option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+  <label>Type *</label>
+  <select formControlName="type" class="form-select">
+    @for (t of types; track t) {
+      <option [value]="t">{{ t }}</option>
+    }
+  </select>
+</div>
+
+
+  <div class="mb-3">
+    <label>Description</label>
+    <textarea formControlName="description" class="form-control"></textarea>
+  </div>
+
+  <div class="mb-3">
+    <label>Date</label>
+    <input type="date" formControlName="date" class="form-control" />
+  </div>
+
+  <div class="mb-3">
+    <label>Time</label>
+    <input type="time" formControlName="time" class="form-control" />
+  </div>
+
+  <button type="submit" class="btn btn-primary w-100"  >Submit Expense</button>
+</form>
+  </div>
+    </div>
+  </div>
+</div>

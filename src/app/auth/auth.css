@@ -1,0 +1,73 @@
+body {
+  background: linear-gradient(to right, #004e92, #000428);
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Container */
+.auth-container {
+  width: 380px;
+  background: #fff;
+  padding: 2rem;
+  border-radius: 16px;
+  margin: 5% auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Title */
+.form-title {
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+/* Toggle Buttons */
+.toggle-buttons {
+  display: flex;
+  justify-content: space-between;
+  background: #e0e0e0;
+  border-radius: 30px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 0.5rem 1rem;
+  border: none;
+  background: transparent;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: 500;
+}
+
+.toggle-btn.active {
+  background: linear-gradient(to right, #004e92, #000428);
+  color: white;
+}
+
+/* Inputs */
+input.form-control {
+  border-radius: 30px;
+  padding: 0.6rem 1rem;
+  border: 1px solid #ccc;
+}
+
+/* Forgot password */
+.forgot-link a {
+  font-size: 0.9rem;
+  color: #004e92;
+}
+
+/* Submit Button */
+.submit-btn {
+  width: 100%;
+  padding: 0.6rem;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(to right, #004e92, #000428);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}

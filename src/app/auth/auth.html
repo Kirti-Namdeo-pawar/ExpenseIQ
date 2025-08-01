@@ -1,0 +1,59 @@
+<div class="auth-container shadow">
+  <h2 class="form-title text-center">{{ isLoginMode ? 'Login' : 'Sign Up' }}</h2>
+
+  <!-- Toggle Buttons -->
+  <div class="toggle-buttons">
+    <button class="toggle-btn" [class.active]="isLoginMode" (click)="isLoginMode = true"  >Login</button>
+    <button class="toggle-btn" [class.active]="!isLoginMode" (click)="isLoginMode = false">Signup</button>
+  </div>
+
+  <form [formGroup]="authForm" (ngSubmit)="onSubmit()">
+    <!-- Email -->
+    <input type="email" class="form-control" placeholder="Email Address" formControlName="email" />
+    @if (f['email'].invalid && f['email'].touched) {
+      <div class="text-danger mt-1">
+        <small>Email is required and must be valid.</small>
+      </div>
+    }
+
+    <!-- Mobile (only for signup) -->
+    @if (!isLoginMode) {
+      <input type="text" class="form-control mt-2" placeholder="Mobile" formControlName="mobile" />
+    }
+
+    <!-- Password -->
+    <input type="password" class="form-control mt-2" placeholder="Password" formControlName="password" />
+    @if (f['password'].invalid && f['password'].touched) {
+      <div class="text-danger mt-1">
+        <small>Password is required and must be at least 6 characters.</small>
+      </div>
+    }
+
+    <!-- Confirm Password (only for signup) -->
+    @if (!isLoginMode) {
+      <input type="password" class="form-control mt-2" placeholder="Confirm Password" formControlName="confirmPassword" />
+      @if (f['confirmPassword'].touched && f['confirmPassword'].value !== f['password'].value) {
+        <div class="text-danger mt-1">
+          <small>Passwords do not match.</small>
+        </div>
+      }
+    }
+
+    <!-- Forgot Password (only for login) -->
+    @if (isLoginMode) {
+      <div class="forgot-link text-end mt-1">
+        <a href="#" class="text-decoration-none">Forgot password?</a>
+      </div>
+    }
+
+    <!-- Submit -->
+    <button type="submit" class="submit-btn mt-3">{{ isLoginMode ? 'Login' : 'Sign Up' }}</button>
+  </form>
+
+  <div class="switch-mode text-center mt-3">
+    <span>{{ isLoginMode ? "Not a member?" : "Already have an account?" }}</span>
+    <a class="text-primary ms-1" role="button" (click)="toggleMode()">
+      {{ isLoginMode ? "Signup now" : "Login now" }}
+    </a>
+  </div>
+</div>

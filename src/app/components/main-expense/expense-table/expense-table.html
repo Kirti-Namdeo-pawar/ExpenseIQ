@@ -1,0 +1,56 @@
+<!-- Month Navigation Header -->
+  <div class="d-flex justify-content-between align-items-center bg-purple p-3 rounded shadow">
+    <button class="btn btn-outline" (click)="prevMonth()">&laquo;</button>
+    <h4 class="mb-0">{{ currentMonthName }}</h4>
+    <button class="btn btn-outline" (click)="nextMonth()">&raquo;</button>
+  </div>
+
+  <!-- Expense Table Section -->
+  <div class="table-responsive bg-light-pink my-3 rounded shadow">
+    <table class="table table-hover text-center">
+      <thead class="bg-purple text-white">
+        <tr>
+          <th>Account</th>
+          <th>Date</th>
+          <th>Description</th>
+          <th>Category</th>
+          <th>Income <br> Money IN</th>
+          <th>Expense <br> Money OUT</th>
+          <th>Balance</th>
+          <th style="width: 80px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (expense of filteredExpenses; track expense.id) {
+          <tr class="align-middle">
+            <td>{{ expense.paymentMethod }}</td>
+            <td>{{ expense.date }}</td>
+            <td>{{ expense.description || '-' }}</td>
+            <td>{{ expense.category }}</td>
+            <td>{{ expense.type === 'Income' ? expense.amount : '-' }}</td>
+            <td>{{ expense.type !== 'Income' ? expense.amount : '-' }}</td>
+            <td>{{ totalIncome - totalExpense }}</td>
+            <td>
+              <button class="btn btn-sm btn-outline-primary me-1" title="Edit" (click)="editExpense(expense)">
+                <i class="bi bi-pencil-square"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-danger" title="Delete" (click)="deleteExpense(expense.id)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+      <tfoot>
+        <tr class="bg-purple text-white fw-bold">
+          <td colspan="4" class="text-end">Total</td>
+          <td>{{ totalIncome }}</td>
+          <td>{{ totalExpense }}</td>
+          <td>{{ totalIncome - totalExpense }}</td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+ 

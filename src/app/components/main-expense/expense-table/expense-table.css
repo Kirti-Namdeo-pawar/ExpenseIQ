@@ -1,0 +1,48 @@
+.table-container {
+  max-height: 500px;
+  overflow-y: auto;
+  position: relative;
+  border: 2px solid #dee2e6;
+  border-radius: 8px;
+}
+
+.custom-table {
+  margin-bottom: 0;
+  background-color: #f9fbfc;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.sticky-header th {
+  position: sticky;
+  top: 0;
+  background-color: #564b5c;
+  color: white;
+  z-index: 10;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.scrollable-rows td {
+  background-color: #ffffff;
+}
+
+.sticky-footer tr {
+  position: sticky;
+  bottom: 0;
+  background-color: #d1ecf1;
+  z-index: 5;
+  border-top: 2px solid #dee2e6;
+}
+
+tfoot td {
+  background-color: #e3f2fd !important;
+  font-weight: bold;
+}
+
+button.btn-success.rounded-circle {
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  padding: 0;
+  line-height: 1.5;
+}

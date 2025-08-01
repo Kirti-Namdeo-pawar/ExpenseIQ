@@ -1,0 +1,27 @@
+<div class="container-fluid px-5 mt-3">
+  <div class="text-end me-4">
+  <button class="btn btn-outline-secondary rounded-circle" data-bs-toggle="offcanvas" data-bs-target="#profileSidebar">
+    <i class="bi bi-person-circle fs-4"></i>
+  </button>
+</div>
+  <h2 class="text-center text-purple mb-4 fw-bold">Expense & Income Dashboard</h2>
+
+  <!-- Expense Table -->
+  <app-expense-table [expenses]="allExpenses"></app-expense-table>
+
+  <!-- Floating Add Button -->
+  <button
+    class="btn btn-success position-fixed bottom-0 end-0 m-4 floating-add-button shadow-lg"
+    data-bs-toggle="modal"
+    data-bs-target="#addExpenseModal"
+    style="width: 60px; height: 60px; font-size: 28px;">
+    +
+  </button>
+
+  <!-- Expense Charts -->
+  <app-charts [expenses]="allExpenses"></app-charts>
+</div>
+
+<!-- 🔻 Add Expense Modal (copied from add-expense.html) -->
+<app-add-expense></app-add-expense>
+  <app-profile></app-profile>

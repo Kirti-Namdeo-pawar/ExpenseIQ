@@ -1,0 +1,39 @@
+<!-- Charts Section Heading -->
+  <h3 class="text-center text-primary mt-5 mb-4">Performance & Budget Insights</h3>
+
+  <!-- 4 Chart Cards in Grid Layout -->
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="card h-100 shadow">
+        <div class="card-body">
+          <h5 class="card-title text-center text-success">Income vs Expense (3 Months)</h5>
+          <canvas baseChart [data]="barChartData" [options]="barChartOptions" [type]="'bar'"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card h-100 shadow">
+        <div class="chart-card p-3 card-body">
+          <h5 class="card-title text-center text-success">Expense Type Breakdown</h5>
+          <canvas baseChart [data]="typeChart.data" [type]="typeChart.type" [options]="typeChart.options"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card h-100 shadow">
+        <div class="chart-card p-3 card-body">
+          <h5 class="card-title text-center text-success">Payment Method Usage</h5>
+          <canvas baseChart [data]="{ labels: paymentLabels, datasets: paymentChartData }"  [type]="paymentChartType" [options]="paymentChartOptions" [height]="420"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card h-100 shadow">
+        <div class="card-body">
+          <h5 class="card-title text-center text-success">Income vs Expense vs Saving</h5>
+          <canvas baseChart [data]="{ labels: summaryLabels, datasets: summaryChartData }" [type]="summaryChartType" [options]="summaryChartOptions"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
