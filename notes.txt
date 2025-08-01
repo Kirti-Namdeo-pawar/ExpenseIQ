@@ -1,0 +1,117 @@
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyAQeAVPCYIwlSWFbzv9fwEvnNeWOxgZfBs",
+  authDomain: "smart-expense-tracker-49a77.firebaseapp.com",
+  projectId: "smart-expense-tracker-49a77",
+  storageBucket: "smart-expense-tracker-49a77.firebasestorage.app",
+  messagingSenderId: "267204212136",
+  appId: "1:267204212136:web:529ae50385a1b3178b199d"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+
+
+
+
+src/
+├── app/
+│   ├── auth/
+│   │   └── auth.component.ts/html/css
+│   ├── dashboard/
+│   │   └── dashboard.component.ts/html/css
+│   ├── expense/
+│   │   ├── add-expense.component.ts/html
+│   │   └── expense-list.component.ts/html
+│   ├── services/
+│   │   ├── auth.service.ts
+│   │   └── expense.service.ts
+│   └── app.routes.ts
+│   └── app.config.ts
+
+
+
+🔐 1. Authentication Flow
+Component: auth
+Single component for both login/signup, handled with UI toggling.
+
+✅ Signup Fields:
+Email ✅
+
+Mobile Number ✅
+
+Password & Confirm Password ✅
+
+(Optionally: Full Name)
+
+Behind the scenes:
+AuthService will use AngularFire Auth (createUserWithEmailAndPassword, signInWithEmailAndPassword)
+
+Firebase will store user under Authentication
+
+We can also store extra details (mobile number, name) in Firestore under collection users/{uid}
+
+🧾 2. Expense Tracker Module
+Split into two components:
+
+add-expense – form to submit new expense
+
+expense-dashboard – list, summary, analytics
+
+✅ Add Expense Fields:
+Amount
+
+Category (Food, Travel, etc.)
+
+Payment Type (Cash, UPI, Credit)
+
+Date
+
+Description
+
+Intent: Impulse, Emotional, Emergency, Useful ✅
+
+Firestore Structure:
+plaintext
+Copy
+Edit
+users/{uid}/expenses/{expenseId}
+Each user has their own collection of expenses.
+
+📊 3. Dashboard & Analytics
+Component: dashboard
+
+Features:
+
+Monthly total expense, income, and saving 🧮
+
+Filters: Category, Intent, Date Range 📅
+
+Pie Chart: Expense by Category or Intent
+
+Bar Chart: Monthly spending trend
+
+Top 3 Intent types used
+
+Use ng2-charts or ngx-charts for beautiful visuals 🎨
+
+🧠 4. Smart Layer (Optional – Advanced later)
+Use local logic or Firebase Functions to:
+
+Detect if someone is overspending in one intent (e.g., too much impulsive buying)
+
+Offer budget suggestions (optional)
+
+
+Resume :
+“Designed and developed a Smart Expense Tracker using Angular 20 standalone architecture and Firebase (Auth + Firestore). Built features to track expenses by category, payment mode, and spending intent (e.g., emotional, impulse). Visualized data using charts and implemented real-time updates using Firebase.”
+
+
+authForm is the main reactive form.
+
+isLoginMode helps toggle between Login and Sign Up.
