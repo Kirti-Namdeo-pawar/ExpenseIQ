@@ -1,59 +1,272 @@
-# SmartExpenseTracker
+💰 Smart Expense Tracker
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.1.
+Smart Expense Tracker is a modern personal finance management web application built with Angular 19 and Firebase that helps users track expenses, analyze spending behavior, and gain insights into their financial habits through interactive visualizations.
 
-## Development server
+The application allows users to record, categorize, and analyze expenses while maintaining secure authentication and real-time cloud data storage.
 
-To start a local development server, run:
+🚀 Live Demo
 
-```bash
+🔗 Add your deployed Firebase Hosting URL here
+
+https://your-project-name.web.app
+🧠 Project Overview
+
+Managing personal finances can be difficult without proper insights. This application provides a simple yet powerful interface where users can:
+
+Record daily expenses
+
+Categorize spending
+
+Analyze payment methods
+
+Visualize financial patterns
+
+Understand spending behavior
+
+The system leverages Firebase's serverless architecture, eliminating the need for traditional backend servers while ensuring scalability, security, and real-time data synchronization.
+
+✨ Key Features
+🧾 Expense Management
+
+Add, edit, and delete expense records
+
+Categorize expenses (Food, Travel, Shopping, etc.)
+
+Track spending history
+
+📊 Data Visualization
+
+Interactive Bar Charts
+
+Insightful Pie Charts
+
+Payment method analytics
+
+🧠 Spending Behavior Insights
+
+Detect spending patterns
+
+Analyze category distribution
+
+Provide behavioral spending insights
+
+🔐 Secure Authentication
+
+User login and registration using Firebase Authentication
+
+Secure session management
+
+User-specific expense data
+
+☁️ Cloud Data Storage
+
+Real-time database using Cloud Firestore
+
+Secure access via Firestore Security Rules
+
+🌐 Fast Deployment
+
+Hosted on Firebase Hosting
+
+Optimized for performance and scalability
+
+🏗️ System Architecture
+<img width="1397" height="636" alt="image" src="https://github.com/user-attachments/assets/8eee1d3d-8c56-44ae-a26e-10477340ad10" />
+
+The application follows a serverless architecture where the Angular frontend directly interacts with Firebase services.
+
+User Browser
+      │
+      ▼
+Firebase Hosting
+      │
+      ▼
+Angular 19 Web Application
+      │
+      ├── Expense Processing Layer
+      │     ├─ Expense Categorization
+      │     ├─ Payment Method Analysis
+      │     └─ Spending Behavior Insights
+      │
+      ├── Data Visualization Layer
+      │     ├─ Bar Charts
+      │     ├─ Pie Charts
+      │     └─ Payment Insights
+      │
+      ▼
+Firebase Services
+      ├─ Firebase Authentication
+      ├─ Cloud Firestore Database
+      └─ Firebase Hosting
+🛠️ Tech Stack
+Frontend
+
+Angular 19
+
+TypeScript
+
+HTML5
+
+CSS3
+
+Backend (Serverless)
+
+Firebase Authentication
+
+Cloud Firestore
+
+Firebase Hosting
+
+Visualization
+
+Chart libraries for data visualization (Bar Charts & Pie Charts)
+
+📂 Project Structure
+smart-expense-tracker
+│
+├── src
+│   ├── app
+│   │   ├── components
+│   │   │   ├── dashboard
+│   │   │   ├── expense-form
+│   │   │   ├── expense-list
+│   │   │   └── charts
+│   │   │
+│   │   ├── services
+│   │   │   ├── expense.service.ts
+│   │   │   ├── auth.service.ts
+│   │   │   └── analytics.service.ts
+│   │   │
+│   │   ├── models
+│   │   │   └── expense.model.ts
+│   │   │
+│   │   └── app.module.ts
+│   │
+│   └── environments
+│
+├── firebase.json
+├── angular.json
+└── package.json
+🔑 Core Functional Modules
+Expense Service
+
+Handles CRUD operations for expense records.
+
+Responsibilities:
+
+Add new expenses
+
+Retrieve expense data
+
+Update expense entries
+
+Delete records
+
+Authentication Service
+
+Manages user login and authentication through Firebase.
+
+Responsibilities:
+
+User registration
+
+Login authentication
+
+Session management
+
+Logout functionality
+
+Analytics Engine
+
+Processes expense data to generate insights.
+
+Responsibilities:
+
+Category analysis
+
+Payment method statistics
+
+Visualization data generation
+
+🔒 Security Considerations
+
+The application implements several security measures:
+
+Firebase Authentication for secure user identity management
+
+Firestore Security Rules to restrict users to their own data
+
+HTTPS encrypted communication
+
+Serverless architecture reducing attack surfaces
+
+⚡ Installation & Setup
+1️⃣ Clone the Repository
+git clone https://github.com/your-username/smart-expense-tracker.git
+2️⃣ Navigate to Project Folder
+cd smart-expense-tracker
+3️⃣ Install Dependencies
+npm install
+4️⃣ Run the Application
 ng serve
-```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Application will run on:
 
-## Code scaffolding
+http://localhost:4200
+☁️ Firebase Configuration
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Create a Firebase project and enable:
 
-```bash
-ng generate component component-name
-```
+Firebase Authentication
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Cloud Firestore
 
-```bash
-ng generate --help
-```
+Firebase Hosting
 
-## Building
+Add Firebase configuration inside:
 
-To build the project run:
+src/environments/environment.ts
 
-```bash
-ng build
-```
+Example:
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+export const environment = {
+  firebase: {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "PROJECT_ID.firebaseapp.com",
+    projectId: "PROJECT_ID",
+    storageBucket: "PROJECT_ID.appspot.com",
+    messagingSenderId: "XXXX",
+    appId: "XXXX"
+  }
+};
+🚀 Deployment
 
-## Running unit tests
+To deploy using Firebase Hosting:
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Install Firebase CLI
+npm install -g firebase-tools
+Login to Firebase
+firebase login
+Deploy
+firebase deploy
+📊 Future Improvements
 
-```bash
-ng test
-```
+AI-based spending predictions
 
-## Running end-to-end tests
+Budget planning features
 
-For end-to-end (e2e) testing, run:
+Monthly financial reports
 
-```bash
-ng e2e
-```
+Export expenses to PDF/CSV
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Mobile application support
 
-## Additional Resources
+🤝 Contributing
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Contributions are welcome!
+
+Fork the repository
+
+Create a new branch
+
+Submit a pull request
