@@ -98,6 +98,9 @@ Firebase Services
       ├─ Firebase Authentication
       ├─ Cloud Firestore Database
       └─ Firebase Hosting
+
+
+      
 🛠️ Tech Stack
 Frontend
 
