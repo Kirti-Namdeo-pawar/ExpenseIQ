@@ -4,11 +4,6 @@ Smart Expense Tracker is a modern personal finance management web application bu
 
 The application allows users to record, categorize, and analyze expenses while maintaining secure authentication and real-time cloud data storage.
 
-🚀 Live Demo
-
-🔗 Add your deployed Firebase Hosting URL here
-
-https://your-project-name.web.app
 🧠 Project Overview
 
 Managing personal finances can be difficult without proper insights. This application provides a simple yet powerful interface where users can:
